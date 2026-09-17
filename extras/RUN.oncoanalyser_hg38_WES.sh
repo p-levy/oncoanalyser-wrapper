@@ -37,7 +37,7 @@ nextflow run nf-core/oncoanalyser \
   # sed -i 's/nonsense_mediated_decay/protein_coding/g' ensembl_trans_exon_data.csv in the hmf_pipeline_resources.38_v2.2.0--3/common/ensembl_data folder
   # 
   # Make sure the hmf_pipeline_resources.38_v2.2.0--3/dna/variants/gnomad folder contains all the files but empty to skip the PONGnomad filtering in Pave variant annotation
-  # cp gnomad gnomad_bak && mkdir gnomad && ls gnomad_bak | xargs -I{} touch gnomad/{}
+  # mv gnomad gnomad_bak && mkdir gnomad && ls gnomad_bak | xargs -I{} touch gnomad/{}
   ###########################################################################################################################################################################################################################################################################
 
   # Useful Options
