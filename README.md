@@ -21,7 +21,7 @@ patient3,patient3,patient3N,normal,dna,fastq,library_id:patient3N;lane:1,/mnt/pe
 patient3,patient3,patient3T,tumor,dna,fastq,library_id:patient3T;lane:1,/mnt/petasan_immuno/raw_data/itag/VHIO/patient3/Fastq/patient3_Tumor_DNA_1.fastq.gz;/mnt/petasan_immuno/raw_data/itag/VHIO/patient3/Fastq/patient3_Tumor_DNA_2.fastq.gz
 patient3,patient3,patient3T_RNA,tumor,rna,fastq,library_id:patient3T_RNA;lane:1,/mnt/petasan_immuno/raw_data/itag/VHIO/patient3/Fastq/patient3_Tumor_RNA_1.fastq.gz;/mnt/petasan_immuno/raw_data/itag/VHIO/patient3/Fastq/patient3_Tumor_RNA_2.fastq.gz
 ```
-🔗 You can find info / help on how to fill the input sample sheet [here](https://nf-co.re/oncoanalyser/2.2.0/docs/usage/#samplesheet).
+🔗 You can find info / help on how to fill the input sample sheet [here](https://nf-co.re/oncoanalyser/3.0.0/docs/usage/#samplesheet).
 
 - Copy a version of the `RUN.oncoanalyser.slurm` script in your working directory
 

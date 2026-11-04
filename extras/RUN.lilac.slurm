@@ -27,11 +27,11 @@ gene_copy_number=/data/purple/${sample_id}.purple.cnv.gene.tsv
 
 if [[ "$ref_genome_version" == "37" ]]; then
 	ref_genome=/ref/ref_genome/37/Homo_sapiens.GRCh37.GATK.illumina.fasta
-	resource_dir=/ref/hmf_pipeline_resources.37_v2.0--3/misc/lilac
+	resource_dir=/ref/reference_data/3.0.0/hmf_pipeline_resources.37_v3.0.0--8/misc/lilac
 	ref_genome_version_arg=V37
 elif [[ "$ref_genome_version" == "38" ]]; then
 	ref_genome=/ref/ref_genome/38/GCA_000001405.15_GRCh38_no_alt_analysis_set.fna
-	resource_dir=/ref/hmf_pipeline_resources.38_v2.0--3/misc/lilac
+	resource_dir=/ref/reference_data/3.0.0/hmf_pipeline_resources.38_v3.0.0--8/misc/lilac
 	ref_genome_version_arg=V38
 else
     echo "Unsupported ref_genome_version: $ref_genome_version"

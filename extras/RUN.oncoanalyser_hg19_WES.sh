@@ -18,18 +18,18 @@ OPT_ARGS=${3:-""} # optional arguments to pass to nextflow
 mkdir -p cache
 mkdir -p tmp
 
-# Nextflow Run OA 2.2
+# Nextflow Run OA 3.0.0
 nextflow run nf-core/oncoanalyser \
   -profile singularity \
-  -revision 2.2.0 \
+  -revision 3.0.0 \
   --mode targeted \
   --panel wes \
   --genome GRCh37_hmf \
   --force_panel \
   --input ${INPUT} \
   --outdir ${OUTPUT} \
-  --ref_data_hmf_data_path /mnt/bioinfnas/immuno/Jonatan/References/hmftools_ref/reference_data/2.2.0/hmf_pipeline_resources.37_v2.2.0--3 \
-  -c /mnt/bioinfnas/immuno/plevy/proj/hmftools/hmf.local.config \
+  --ref_data_hmf_data_path /mnt/bioinfnas/immuno/Jonatan/References/hmftools_ref/reference_data/3.0.0/hmf_pipeline_resources.37_v3.0.0--8 \
+  -c /mnt/bioinfnas/immuno/plevy/proj/hmftools/oncoanalyser-wrapper/hmf.local.config \
   -resume
 
   ## INFOS #################################################################################################################################################################################################################################################################

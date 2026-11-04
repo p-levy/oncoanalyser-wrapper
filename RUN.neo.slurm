@@ -31,13 +31,13 @@ cancer_type=Skin
 
 if [[ "$ref_genome_version" == "37" ]]; then
 	ref_genome=/ref/ref_genome/37/Homo_sapiens.GRCh37.GATK.illumina.fasta
-	ensembl_dir=/ref/hmf_pipeline_resources.37_v2.0--3/common/ensembl_data
-	known_fusion_file=/ref/hmf_pipeline_resources.37_v2.0--3/dna/sv/known_fusion_data.37.csv
+	ensembl_dir=/ref/reference_data/3.0.0/hmf_pipeline_resources.37_v3.0.0--8/common/ensembl_data
+	known_fusion_file=/ref/reference_data/3.0.0/hmf_pipeline_resources.37_v3.0.0--8/dna/sv/known_fusion_data.37.csv
 	cohort_tpm_medians=/ref/neo/hmf_tpm_medians.37.csv
 elif [[ "$ref_genome_version" == "38" ]]; then
 	ref_genome=/ref/ref_genome/38/GCA_000001405.15_GRCh38_no_alt_analysis_set.fna
-	ensembl_dir=/ref/hmf_pipeline_resources.38_v2.0--3/common/ensembl_data
-	known_fusion_file=/ref/hmf_pipeline_resources.38_v2.0--3/dna/sv/known_fusion_data.38.csv
+	ensembl_dir=/ref/reference_data/3.0.0/hmf_pipeline_resources.38_v3.0.0--8/common/ensembl_data
+	known_fusion_file=/ref/reference_data/3.0.0/hmf_pipeline_resources.38_v3.0.0--8/dna/sv/known_fusion_data.38.csv
 	cohort_tpm_medians=/ref/neo/hmf_tpm_medians.38.csv
 else
     echo "Unsupported ref_genome_version: $ref_genome_version"
