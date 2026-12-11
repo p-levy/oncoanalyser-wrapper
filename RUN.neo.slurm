@@ -45,7 +45,7 @@ else
 fi
 
 purple_dir=/data/purple
-isofox_dir=/data/isofox
+isofox_dir=/data/${output_dir}/isofox_prepared # staged copy of oncoanalyser's isofox dir (see below)
 lilac_dir=/data/lilac
 binding_dir=/ref/neo/binding
 ###########################################################################################################################################
@@ -96,6 +96,18 @@ docker run --rm \
 
 # Run Isofox to annotate fusions with RNA (optional)
 if [ -n "$rna_analysis" ] && [ "$rna_analysis" = "yes" ]; then
+    # oncoanalyser 3.0 names Isofox outputs after the tumour DNA sample (${sample_id}.isf.*), but NeoScorer
+    # looks for <rna_sample>.isf.transcript_data.tsv. Stage relative symlinks under both names (they resolve
+    # inside the container too) so oncoanalyser's own isofox/ folder is left untouched.
+    prep=${data}/${output_dir}/isofox_prepared
+    mkdir -p ${prep}
+    for f in ${data}/isofox/${sample_id}.isf.*; do
+        b=$(basename ${f})
+        [[ "${b}" == *.isf.neoepitope.tsv ]] && continue # regenerated below into ${prep}
+        ln -sfn ../../isofox/${b} ${prep}/${b}
+        ln -sfn ../../isofox/${b} ${prep}/${rna_sample_id}${b#${sample_id}}
+    done
+
     docker run --rm \
         -v ${PWD}:/work \
         -w /work \
@@ -115,6 +127,7 @@ if [ -n "$rna_analysis" ] && [ "$rna_analysis" = "yes" ]; then
         -ensembl_data_dir ${ensembl_dir} \
         -output_dir ${isofox_dir} \
         -log_debug
+    ln -sfn ${sample_id}.isf.neoepitope.tsv ${prep}/${rna_sample_id}.isf.neoepitope.tsv
 fi
 
 # Finally Neo-Scorer
@@ -129,7 +142,7 @@ if [ -n "$rna_analysis" ] && [ "$rna_analysis" = "yes" ]; then
         eclipse-temurin:17-jre-jammy \
         java \
         -Xmx16G \
-        -cp /tools/neo_v1.2_beta.jar com.hartwig.hmftools.neo.score.NeoScorer\
+        -cp /tools/neo_v1.3-beta.1.jar com.hartwig.hmftools.neo.score.NeoScorer\
         -sample ${sample_id} \
         -rna_sample ${rna_sample_id} \
         -cancer_type ${cancer_type} \
@@ -155,7 +168,7 @@ else
         eclipse-temurin:17-jre-jammy \
         java \
         -Xmx16G \
-        -cp /tools/neo_v1.2_beta.jar com.hartwig.hmftools.neo.score.NeoScorer\
+        -cp /tools/neo_v1.3-beta.1.jar com.hartwig.hmftools.neo.score.NeoScorer\
         -sample ${sample_id} \
         -cancer_type ${cancer_type} \
         -neo_dir /data/${output_dir} \
