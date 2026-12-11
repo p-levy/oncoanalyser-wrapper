@@ -24,8 +24,8 @@ rna_sample_id=${sample_id}_RNA # <<<<<<< Double check that one, sometimes {sampl
 # VARIABLES TO KEEP (Only change if you know what you're doing!) ###################################################################################
 purple_sv_vcf=/data/purple/${sample_id}.purple.sv.vcf.gz
 purple_somatic_vcf=/data/purple/${sample_id}.purple.somatic.vcf.gz
-sample_rna_bam=/data/alignments/rna/${rna_sample_id}.md.bam
-sage_rna_vcf=/data/sage_append/somatic/${sample_id}.sage.append.vcf.gz
+sample_rna_bam=/data/alignments/${rna_sample_id}/${rna_sample_id}.md.bam # oncoanalyser 3.0 layout
+sage_rna_vcf=/data/sage_append/${sample_id}/${sample_id}.sage.append.vcf.gz # oncoanalyser 3.0 layout
 
 cancer_type=Skin
 
@@ -35,7 +35,7 @@ if [[ "$ref_genome_version" == "37" ]]; then
 	known_fusion_file=/ref/reference_data/3.0.0/hmf_pipeline_resources.37_v3.0.0--8/dna/sv/known_fusion_data.37.csv
 	cohort_tpm_medians=/ref/neo/hmf_tpm_medians.37.csv
 elif [[ "$ref_genome_version" == "38" ]]; then
-	ref_genome=/ref/ref_genome/38/GCA_000001405.15_GRCh38_no_alt_analysis_set.fna
+	ref_genome=/ref/ref_genome/v2.0.0/38/GRCh38_masked_exclusions_alts_hlas.fasta # same genome oncoanalyser aligns to (GRCh38_hmf in hmf.local.config)
 	ensembl_dir=/ref/reference_data/3.0.0/hmf_pipeline_resources.38_v3.0.0--8/common/ensembl_data
 	known_fusion_file=/ref/reference_data/3.0.0/hmf_pipeline_resources.38_v3.0.0--8/dna/sv/known_fusion_data.38.csv
 	cohort_tpm_medians=/ref/neo/hmf_tpm_medians.38.csv
@@ -187,4 +187,4 @@ fi
 python3 ${scriptPath}/add_neighbor.py ${data}/${output_dir}/${sample_id}.neo.neoepitope.tsv ${data}/${output_dir}/${sample_id}.neo.neoepitope.final.tsv ${flanks_size}
 
 # Add HGVSg annotation to the neoepitope file
-python3 ${scriptPath}/add_hgvs.py ${data}/${output_dir}/${sample_id}.neo.neoepitope.final.tsv ${data}/pave/${sample_id}.pave.somatic.vcf.gz ${data}/${output_dir}/${sample_id}.neo.neoepitope.final_hgvs.tsv
+python3 ${scriptPath}/add_hgvs.py ${data}/${output_dir}/${sample_id}.neo.neoepitope.final.tsv ${data}/pave/somatic/${sample_id}.pave.somatic.vcf.gz ${data}/${output_dir}/${sample_id}.neo.neoepitope.final_hgvs.tsv
